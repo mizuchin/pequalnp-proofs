@@ -1,0 +1,37 @@
+L-meta-36164 — monotone circuit, 15 gates (m <= 15; family prior m in {13, 14, 15}, mode 15)
+
+Statement: at fan-in two, one NOT gate saves nothing on the graph with
+8 vertices and edges 0-4 1-4 2-4 0-5 1-5 3-5 0-6 2-6 3-6 0-7 1-7 2-7 3-7
+4-7 5-7 6-7 (edge function over Fin 8 -> Bool, 256 rows).
+Truth-table mask (bit r = value on row r):
+0xfffffffffffffffffffffffffffffffefffefffefffefffafffeffeefefe0000
+
+Circuit: 15 AND/OR gates, output wire 22 (inputs are wires 0..7).
+w8 = or[0, 1]
+w9 = or[0, 7]
+w10 = or[1, 9]
+w11 = or[6, 8]
+w12 = and[9, 11]
+w13 = or[2, 12]
+w14 = or[4, 5]
+w15 = or[6, 7]
+w16 = or[4, 15]
+w17 = or[5, 15]
+w18 = and[3, 17]
+w19 = and[10, 14]
+w20 = and[13, 16]
+w21 = or[18, 20]
+w22 = or[19, 21]
+output: 22
+
+Lean gates: [⟨PEqualNP.CircuitLowerBounds.GateOp.or, [0, 1]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [0, 7]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [1, 9]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [6, 8]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.and, [9, 11]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [2, 12]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [4, 5]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [6, 7]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [4, 15]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [5, 15]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.and, [3, 17]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.and, [10, 14]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.and, [13, 16]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [18, 20]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [19, 21]⟩], output 22
+
+Provenance: found by CaDiCaL 1.9.5 (python-sat, mac_solve2 budget rounds)
+on the user's Mac, SAT at s=15 after 7,756 s (round 9, 38,666,056
+conflicts), 2026-11-29. Decoded with decode_find.py; verified against the
+truth table on all 256 rows twice (decode check on the Mac and an
+independent re-evaluation by Muse), 0 mismatches.
+Note: s=14 and s=13 remain undecided on every machine tried (VM CaDiCaL
+2.2.1 timeouts at 900 s and 3600 s; Mac ~25.5M conflicts without a
+verdict), so the exact m is not pinned by SAT; 15 is the family's modal
+value (233 of ~258 merged instances).
