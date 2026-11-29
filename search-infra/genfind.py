@@ -96,6 +96,18 @@ if use_lex:
                     F.append([Q(ix(1, j, a)), Q(ix(1, j + 1, a)), Q(ix(2, j, c)), Q(ix(2, j + 1, d))] + base)
                 F.append([Q(ix(1, j, a)), Q(ix(1, j + 1, a)), Q(ix(2, j, c)), Q(ix(2, j + 1, c)), Q(ix(0, j, 1))] + base)
                 F.append([Q(ix(1, j, a)), Q(ix(1, j + 1, a)), Q(ix(2, j, c)), Q(ix(2, j + 1, c)), Q(ix(0, j + 1, 0))] + base)
+fixfile = None
+for i, a in enumerate(sys.argv):
+    if a == '--fix': fixfile = sys.argv[i + 1]
+if fixfile:
+    # lines "j op a b": slot j fixed to gate op (0=and, 1=or) on wires a<b
+    for line in open(fixfile):
+        line = line.strip()
+        if not line: continue
+        j, op, a, b = map(int, line.split())
+        assert a < b
+        F += [[P(ix(0, j, op))], [P(ix(1, j, a))], [P(ix(2, j, b))]]
+    print(f'fixed prefix from {fixfile}', file=sys.stderr)
 nv = 10 * (s + 1) * A
 with open(out, 'w') as o:
     o.write(f'p cnf {nv} {len(F)}\n')

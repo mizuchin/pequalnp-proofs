@@ -4,6 +4,9 @@
 Given n and an edge list, produce a monotone circuit with <= s gates
 (s = 15 by default, the family mode) as fast as possible:
 
+  0. isomorphism lookup (isoindex.py over the d4cc ground-truth DB):
+     if the graph is isomorphic to a solved one, transport its CC along
+     the isomorphism, verify on all rows, and finish with no search.
   1. constructions (all verified against the truth table):
      - grouping by a key set (greedy vertex cover / first endpoints /
        second endpoints): each edge assigned to one key endpoint u,
@@ -24,6 +27,11 @@ EDGES like "04,14,24". Outputs: work/find/fastm_<LEMMA_ID>/.
 """
 import os, subprocess, sys, time
 from collections import defaultdict
+
+try:
+    import isoindex
+except Exception:
+    isoindex = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CADICAL = os.path.expanduser("~/workspace/pequalnp-muse/bin/cadical")
@@ -247,6 +255,21 @@ def main():
         for ln in lines:
             print("   ", ln, flush=True)
         print(f"    output {out}", flush=True)
+
+    iso_path = os.path.join(HERE, "iso_index.json")
+    if isoindex is not None and os.path.exists(iso_path):
+        try:
+            hit = isoindex.lookup(isoindex.load_index(iso_path), n, edges)
+        except Exception:
+            hit = None
+        if hit is not None:
+            gates, out, src, m_iso = hit
+            if len(gates) <= s and check(n, gates, out, mask):
+                emit(gates, out,
+                     f"isomorphism: transported CC of {src} (d4cc, m={m_iso})")
+                return
+            print(f"[{el():6.1f}s] iso hit {src} but transport failed "
+                  f"verification; falling through", flush=True)
 
     if cands and cands[0][0] <= s:
         emit(cands[0][2], cands[0][3], f"construction {cands[0][1]} (no SAT)")
