@@ -1,0 +1,27 @@
+=== m2 start 2026-11-26T10:47:56+09:00 ===
+95c4f9c6 L-meta-18205 (#22761)
+./search-infra/m2-run.sh: line 12: /usr/bin/time: No such file or directory
+done C4_4_3: clauses=515 cadical=0.1s exit=10 lean= build=
+done C4_4_4: clauses=748 cadical=0.0s exit=10 lean= build=
+done C4_4_5: clauses=1016 cadical=0.0s exit=10 lean= build=
+done C5_5_3: clauses=874 cadical=0.0s exit=20 lean=22004 build=200.0
+done C5_5_4: clauses=1256 cadical=0.0s exit=20 lean=56069 build=22.1
+done C5_5_5: clauses=1690 cadical=0.1s exit=20 lean=230017 build=40.1
+done C6_6_3: clauses=1048 cadical=0.0s exit=20 lean=24952 build=22.8
+done C6_6_4: clauses=1494 cadical=0.0s exit=20 lean=50939 build=15.3
+done C6_6_5: clauses=1997 cadical=0.1s exit=20 lean=225613 build=31.0
+done C7_7_3: clauses=1414 cadical=0.0s exit=20 lean=26508 build=12.1
+done C7_7_4: clauses=2001 cadical=0.0s exit=20 lean=62192 build=15.4
+done C7_7_5: clauses=2658 cadical=0.1s exit=20 lean=256610 build=35.7
+done C7_7_6: clauses=3386 cadical=0.4s exit=20 lean=1916221 build=224.7
+done C8_8_3: clauses=1913 cadical=0.1s exit=20 lean=38526 build=49.7
+done C8_8_4: clauses=2692 cadical=0.1s exit=20 lean=80774 build=18.1
+done C8_8_5: clauses=3558 cadical=0.1s exit=20 lean=245291 build=34.4
+done C8_8_6: clauses=4512 cadical=0.5s exit=20 lean=1982798 build=225.2
+done C9_9_3: clauses=2371 cadical=0.1s exit=20 lean=34452 build=54.1
+done C9_9_4: clauses=3319 cadical=0.1s exit=20 lean=101915 build=21.7
+done C9_9_5: clauses=4367 cadical=0.1s exit=20 lean=354496 build=46.3
+done C9_9_6: clauses=5516 cadical=0.5s exit=20 lean=2153763 build=240.1
+done K23_5_4: clauses=1045 cadical=0.0s exit=20 lean=70308 build=73.9
+ALL DONE
+=== m2 end 2026-11-26T11:11:11+09:00 ===

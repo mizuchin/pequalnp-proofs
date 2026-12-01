@@ -1,0 +1,9 @@
+=== pipeline test start 2026-11-26T16:43:16+09:00 ===
+classify: A | class=Monotone2; conclusion=lower-bound 5 <= size; function=edge-lambda; side=ReadsBack (droppable: pipeline proves without it)
+parsed: n=5 s=4 edges=03,04,12,13,14 readsback=True
++ /usr/bin/python3 mkrow.py 5 4 03,04,12,13,14 /home/hatch/workspace/pequalnp-muse/search-infra/work/pipeline/L_meta_2229/raw.lean PEqualNP.Outside.L_meta_2229 --work /home/hatch/workspace/pequalnp-muse/search-infra/work/pipeline/L_meta_2229/cache
++ /usr/bin/python3 /home/hatch/workspace/pequalnp-muse/search-infra/importer.py /home/hatch/workspace/pequalnp-muse/search-infra/work/pipeline/L_meta_2229/raw.lean L_meta_2229 /home/hatch/workspace/pequalnp-muse/pequalnp-proofs/lean/PEqualNP/Library/LRAT/Checker.lean /home/hatch/workspace/pequalnp-muse/pequalnp-proofs/lean/PEqualNP/Library/LRAT/Link.lean /home/hatch/workspace/pequalnp-muse/search-infra/work/pipeline/L_meta_2229/inlined.lean
+shaped: 148304 bytes (limit 524288: OK)
+build exit: 0
+PIPELINE OK
+=== pipeline test exit 0 2026-11-26T16:46:31+09:00 ===

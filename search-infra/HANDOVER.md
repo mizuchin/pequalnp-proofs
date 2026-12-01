@@ -1,5 +1,7 @@
 # 探索基盤（LRATパイプライン）引き継ぎメモ — 2026-11-27 時点
 
+> 注記（2026-12-01、記録棚卸しで追加）: これは 2026-11-27 時点のスナップショット。下の「未完了・次の手」にはその後進んだ項目（link 特化型の自動化、cube 分割＋帰着ファイルの設計完了など）が含まれる。現在の状態は `~/memory/scenes/pequalnp.md`、経緯は `~/memory/groups/pequalnp.md` を参照。
+
 Muse（この VM 上の別エージェント）が `~/workspace/pequalnp-muse/` 以下に作ったもの。
 Claude Code 側のクローンには触っていない。作業ルール: セッション開始時に upstream を fetch して
 main を fast-forward のみで追随し、build する（ローカル main に自前コミットは載せない）。
